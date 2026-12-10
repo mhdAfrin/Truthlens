@@ -10,3 +10,7 @@ node_modules/
 
 .idea/
 *.iml
+
+ai-agents/**/.env
+.venv/
+__pycache__/

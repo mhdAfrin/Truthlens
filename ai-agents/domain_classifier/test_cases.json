@@ -1,0 +1,7 @@
+[
+  {"text": "Parliament of Sri Lanka passed the budget for 2026.", "expected": "IN_SCOPE"},
+  {"text": "The Election Commission announced provincial council election dates.", "expected": "IN_SCOPE"},
+  {"text": "Inflation in Sri Lanka fell according to the Department of Census and Statistics.", "expected": "IN_SCOPE"},
+  {"text": "Manchester United won the match last night.", "expected": "OUT_OF_SCOPE"},
+  {"text": "NASA launched a new Mars mission.", "expected": "OUT_OF_SCOPE"}
+]
