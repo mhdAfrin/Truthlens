@@ -1,6 +1,9 @@
 package lk.truthlens.verification;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ObjectNode;
+import java.util.List;
+import lk.truthlens.integration.classifier.DomainClassifierClient;   // ← NEW (Change 1)
 import lk.truthlens.model.Submission;
 import lk.truthlens.repository.SubmissionRepository;
 import org.springframework.stereotype.Service;
@@ -11,20 +14,22 @@ public class VerificationOrchestrator {
     private final ObjectMapper json;
     private final ClaimEvidencePipeline pipeline;
     private final ClaimVerdictService verdictService;
+    private final DomainClassifierClient classifier;                  // ← NEW (Change 2)
 
     public VerificationOrchestrator(
         SubmissionRepository submissions,
         ObjectMapper json,
         ClaimEvidencePipeline pipeline,
-        ClaimVerdictService verdictService
+        ClaimVerdictService verdictService,
+        DomainClassifierClient classifier                             // ← NEW (Change 3)
     ) {
         this.submissions = submissions;
         this.json = json;
         this.pipeline = pipeline;
         this.verdictService = verdictService;
+        this.classifier = classifier;                                
     }
 
-    // Each save commits before the next stage starts. External requests run outside the database transaction.
     public synchronized void preparePending() {
         for (var submission : submissions.findTop10ByStatusOrderByCreatedAtAsc(Submission.Status.PROCESSING)) {
             process(submission);
@@ -40,31 +45,60 @@ public class VerificationOrchestrator {
 
     private void process(Submission submission) {
         try {
+           
+            var domain = classifier.classify(submission.getContent());
+            if (domain.outOfScope()) {
+                submission.setStatus(Submission.Status.COMPLETED);
+                submission.setReportJson(withDomain(
+                    ReportSnapshotFactory.withClaims(submission, json, List.of(), "OUT_OF_SCOPE"), domain));
+                submissions.saveAndFlush(submission);
+                return;
+            }
+           
+
             var claims = pipeline.extract(submission.getContent());
-            submission.setReportJson(ReportSnapshotFactory.withClaims(submission, json, claims, "SEARCHING_EVIDENCE"));
+            submission.setReportJson(withDomain(                     
+                ReportSnapshotFactory.withClaims(submission, json, claims, "SEARCHING_EVIDENCE"), domain));
             submissions.saveAndFlush(submission);
 
             pipeline.search(claims);
-            submission.setReportJson(ReportSnapshotFactory.withClaims(submission, json, claims, "ASSESSING_CLAIMS"));
+            submission.setReportJson(withDomain(                     
+                ReportSnapshotFactory.withClaims(submission, json, claims, "ASSESSING_CLAIMS"), domain));
             submissions.saveAndFlush(submission);
 
             verdictService.assess(claims);
             boolean searchFailed = claims.stream().anyMatch(claim -> "SEARCH_FAILED".equals(claim.get("searchStatus")));
             submission.setStatus(searchFailed ? Submission.Status.FAILED : Submission.Status.COMPLETED);
-            submission.setReportJson(ReportSnapshotFactory.withClaims(
-                submission, json, claims, searchFailed ? "FAILED" : "REPORT_READY"
-            ));
+            submission.setReportJson(withDomain(                     
+                ReportSnapshotFactory.withClaims(submission, json, claims, searchFailed ? "FAILED" : "REPORT_READY"),
+                domain));
             if (searchFailed) {
-                submission.setReportJson(ReportSnapshotFactory.failure(
-                    submission, json, "Evidence search failed for one or more claims. Partial findings are available."
-                ));
+                submission.setReportJson(withDomain(                 
+                    ReportSnapshotFactory.failure(
+                        submission, json, "Evidence search failed for one or more claims. Partial findings are available."),
+                    domain));
             }
-        } catch (RuntimeException error) {
+            submissions.saveAndFlush(submission);
+        } catch (RuntimeException error) {                          
             submission.setStatus(Submission.Status.FAILED);
             submission.setReportJson(ReportSnapshotFactory.failure(
-                submission, json, "Verification could not finish. Partial findings remain available."
+                submission, json, "Verification could not be completed."
             ));
+            submissions.saveAndFlush(submission);
         }
-        submissions.save(submission);
+    }
+
+    
+    private String withDomain(String reportJson, DomainClassifierClient.Result domain) {
+        try {
+            var node = (ObjectNode) json.readTree(reportJson);
+            var d = node.putObject("domain");
+            d.put("decision", domain.decision());
+            d.put("reason", domain.reason());
+            d.put("method", domain.method());
+            return json.writeValueAsString(node);
+        } catch (Exception e) {
+            return reportJson;
+        }
     }
 }

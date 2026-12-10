@@ -34,3 +34,6 @@ truthlens:
   workflow:
     enabled: true
     poll-ms: 1000
+  classifier:
+    enabled: ${TRUTHLENS_CLASSIFIER_ENABLED:false}
+    url: ${TRUTHLENS_CLASSIFIER_URL:http://127.0.0.1:8095/classify}

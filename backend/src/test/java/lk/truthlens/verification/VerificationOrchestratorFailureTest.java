@@ -1,6 +1,7 @@
 
 package lk.truthlens.verification;
 
+import lk.truthlens.integration.classifier.DomainClassifierClient;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import lk.truthlens.model.Submission;
 import lk.truthlens.repository.SubmissionRepository;
@@ -14,6 +15,7 @@ import java.util.Map;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
+
 
 class VerificationOrchestratorFailureTest {
 
@@ -70,7 +72,7 @@ class VerificationOrchestratorFailureTest {
 
         VerificationOrchestrator orchestrator =
                 new VerificationOrchestrator(
-                        repository, json, pipeline, verdictService);
+                        repository, json, pipeline, verdictService,new DomainClassifierClient(new ObjectMapper(), "http://127.0.0.1:1/none", false));
 
         orchestrator.preparePending();
 
