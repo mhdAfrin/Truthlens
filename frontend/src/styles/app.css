@@ -1306,6 +1306,22 @@ main {
   min-height: 35px;
   padding: 9px 12px;
 }
+.finding-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding: 0;
+  margin: 16px 0 24px;
+  list-style: none;
+}
+.claim-panel .original-passage blockquote {
+  white-space: pre-wrap;
+}
+.finding-summary li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
 .report-heading {
   max-width: 840px;
   margin-bottom: 28px;

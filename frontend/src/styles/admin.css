@@ -800,8 +800,75 @@
   grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
 }
 .original-ui .submission-import-note {
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.8;
   padding: 16px;
   border-radius: 8px;
+}
+
+/* Larger, more readable typography across all admin workspace views. */
+.admin-app .admin-sidebar .brand {
+  font-size: 28px;
+}
+
+.admin-app .admin-eyebrow,
+.admin-app .admin-sidebar>.admin-eyebrow {
+  font-size: 11.5px;
+}
+
+.admin-app .admin-sidebar nav button {
+  font-size: 15px;
+}
+
+.admin-app .admin-identity strong {
+  font-size: 14px;
+}
+
+.admin-app .admin-identity small,
+.admin-app .admin-identity button {
+  font-size: 13px;
+}
+
+.admin-app .admin-main header,
+.admin-app .admin-main header a {
+  font-size: 14px;
+}
+
+.admin-app .admin-page-heading h1 {
+  font-size: 36px;
+}
+
+.admin-app .admin-page-heading p {
+  font-size: 15px;
+}
+
+.admin-app .admin-actions button,
+.admin-app .primary,
+.admin-app button {
+  font-size: 14px;
+}
+
+.admin-app h2 {
+  font-size: 21px;
+}
+
+.admin-app h3 {
+  font-size: 17px;
+}
+
+.admin-app p,
+.admin-app td,
+.admin-app li {
+  font-size: 14.5px;
+}
+
+.admin-app th,
+.admin-app small {
+  font-size: 12.5px;
+}
+
+.admin-app input,
+.admin-app select,
+.admin-app textarea {
+  font-size: 15px;
 }
