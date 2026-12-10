@@ -1,7 +1,9 @@
 [
-  {"text": "Parliament of Sri Lanka passed the budget for 2026.", "expected": "IN_SCOPE"},
-  {"text": "The Election Commission announced provincial council election dates.", "expected": "IN_SCOPE"},
-  {"text": "Inflation in Sri Lanka fell according to the Department of Census and Statistics.", "expected": "IN_SCOPE"},
-  {"text": "Manchester United won the match last night.", "expected": "OUT_OF_SCOPE"},
-  {"text": "NASA launched a new Mars mission.", "expected": "OUT_OF_SCOPE"}
+  {"text": "The Central Bank of Sri Lanka kept policy rates unchanged at its latest meeting.", "expected": "IN_SCOPE"},
+  {"text": "Parliament of Sri Lanka passed the budget for 2026 after a long debate.", "expected": "IN_SCOPE"},
+  {"text": "The Election Commission of Sri Lanka announced provincial council election dates.", "expected": "IN_SCOPE"},
+  {"text": "A small bakery in Galle won a local award for its new cake recipe.", "expected": "PARTIALLY_IN_SCOPE"},
+  {"text": "Manchester United won the match last night against Arsenal.", "expected": "OUT_OF_SCOPE"},
+  {"text": "NASA launched a new Mars mission from Florida this morning.", "expected": "OUT_OF_SCOPE"},
+  {"text": "Hi", "expected": "OUT_OF_SCOPE"}
 ]

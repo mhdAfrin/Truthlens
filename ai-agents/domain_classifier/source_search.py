@@ -1,3 +1,4 @@
+from gemini_call import call_with_retry
 from google import genai
 from google.genai import types
 from config import GOOGLE_API_KEY, MODEL, TRUSTED_DOMAINS
@@ -15,14 +16,14 @@ def search_trusted(query: str) -> list[dict]:
         f"Only use these websites: {sites}\n"
         "Briefly summarise what these sources say."
     )
-    response = client.models.generate_content(
+    response = call_with_retry(lambda: client.models.generate_content(
         model=MODEL,
         contents=prompt,
         config=types.GenerateContentConfig(
             tools=[types.Tool(google_search=types.GoogleSearch())],
             temperature=0,
         ),
-    )
+    ))
 
     hits, seen = [], set()
     meta = response.candidates[0].grounding_metadata if response.candidates else None
