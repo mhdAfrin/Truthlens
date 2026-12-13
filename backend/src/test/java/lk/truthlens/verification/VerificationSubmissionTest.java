@@ -104,6 +104,10 @@ class VerificationSubmissionTest {
             Map.of("findings", List.of(Map.of("claimId",1,"finding","Supported","reason","The record dates the opening.",
                 "citations",List.of(Map.of("evidenceId","C1-E1","relationship","Supports claim","subject","MATCH",
                 "event","MATCH","assertion","MATCH","date","MATCH","number","NOT_IN_CLAIM","reason","The dates agree.")))))));
+        when(model.complete(eq("generate_report"), anyMap(), anyString(), any())).thenReturn(json.readTree("""
+            {"verificationSummary":"The record confirms that operations began in August 1950.",
+             "summaryEvidenceIds":["C1-E1"],"keyDiscrepancy":null,"discrepancyEvidenceIds":[],"limitations":[]}
+            """));
         var body = url ? Map.of("url","https://news.org/article") : Map.of("content", STATEMENT);
         var response = mvc.perform(post(url ? "/api/verifications/url" : "/api/verifications").session(session)
             .header(header,token).contentType(MediaType.APPLICATION_JSON).content(json.writeValueAsBytes(body)))
@@ -113,10 +117,21 @@ class VerificationSubmissionTest {
         workflow.preparePending();
         mvc.perform(get("/api/verifications/" + id).session(session)).andExpect(status().isOk())
             .andExpect(jsonPath("$.status").value("COMPLETED"))
+            .andExpect(jsonPath("$.narrative.method").value("GEMINI"))
+            .andExpect(jsonPath("$.verifiedAt").isNotEmpty())
+            .andExpect(jsonPath("$.claims[0].evidenceScore").doesNotExist())
             .andExpect(jsonPath("$.summary.verdict").value("Supported"))
             .andExpect(jsonPath("$.summary.evidenceCoveragePercent").value(100))
             .andExpect(jsonPath("$.summary.confidence").value("Moderate"))
             .andExpect(jsonPath("$.claims[0].evidence[0].url").value(document))
             .andExpect(jsonPath("$.claims[0].evidence[0].quote").value(STATEMENT));
+        for (int attempt = 0; attempt < 2; attempt++) {
+            mvc.perform(get("/api/verifications/" + id).session(session).param("format", "pdf"))
+                .andExpect(status().isOk()).andExpect(content().contentType(MediaType.APPLICATION_PDF))
+                .andExpect(header().string("Cache-Control", "no-store"));
+        }
+        mvc.perform(get("/api/verifications/" + id).session(new MockHttpSession()).param("format", "pdf"))
+            .andExpect(status().isNotFound());
+        verify(model, times(1)).complete(eq("generate_report"), anyMap(), anyString(), any());
     }
 }

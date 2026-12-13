@@ -72,7 +72,8 @@ class VerificationOrchestratorFailureTest {
 
         VerificationOrchestrator orchestrator =
                 new VerificationOrchestrator(
-                        repository, json, pipeline, verdictService,new DomainClassifierClient(new ObjectMapper(), "http://127.0.0.1:1/none", false));
+                        repository, json, pipeline, verdictService,new DomainClassifierClient(new ObjectMapper(), "http://127.0.0.1:1/none", false),
+                        new ReportGenerationAgent(new GeminiReportWriter(mock(GeminiVerificationClient.class))));
 
         orchestrator.preparePending();
 
