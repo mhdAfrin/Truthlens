@@ -7,6 +7,7 @@ import { api } from "./api";
 
 // Feature modules
 import { useAuth } from "./AuthContext";
+import { WelcomePage } from "./WelcomePage";
 import { LoginPage } from "./LoginPage";
 import { AccountPage } from "./AccountPage";
 import { Protected } from "./Protected";
@@ -50,7 +51,7 @@ export function PublicWorkspace() {
   }, [page]);
 
   useEffect(() => {
-    if (!loading && user && page === "login") {
+    if (!loading && user && (page === "welcome" || page === "login")) {
       go("verify");
     }
   }, [loading, user, page]);
@@ -73,6 +74,10 @@ export function PublicWorkspace() {
   if (page === "admin") {
     location.replace("/admin");
     return null;
+  }
+
+  if (page === "welcome") {
+    return <WelcomePage />;
   }
 
   return (

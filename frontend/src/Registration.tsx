@@ -81,66 +81,6 @@ export function Registration() {
   return (
     <section className="registration">
       <div className="registration-layout">
-        <aside className="account-story">
-          <button
-            type="button"
-            className="original-brand-button auth-brand"
-            aria-label="TruthLens home"
-            onClick={() => go("verify")}
-          >
-            <Brand />
-          </button>
-          <div className="eyebrow">A FRESH PERSPECTIVE STARTS HERE</div>
-          <h1>
-            A calmer corner
-            <br />
-            of the <em>internet.</em>
-          </h1>
-          <p>
-            For the questions worth asking.
-            <br />
-            For the stories worth understanding.
-          </p>
-          <div className="account-editorial" aria-hidden="true">
-            <span>THE CLEARER PICTURE</span>
-            <div className="editorial-sheet">
-              <small>START WITH CURIOSITY</small>
-              <h3>
-                Read it.
-                <br />
-                Question it.
-                <br />
-                <em>Understand it.</em>
-              </h3>
-              <div />
-              <div />
-            </div>
-            <span className="editorial-stamp">
-              <ShieldCheck size={19} />
-              YOUR JUDGMENT
-              <br />
-              COMES FIRST
-            </span>
-          </div>
-          <div className="account-values">
-            <div>
-              <CheckCircle2 size={17} />
-              <p>
-                <strong>Evidence in perspective</strong>Understand the reasoning behind the finding.
-              </p>
-            </div>
-            <div>
-              <LockKeyhole size={17} />
-              <p>
-                <strong>A thoughtful foundation</strong>Your password is securely hashed by our API.
-              </p>
-            </div>
-          </div>
-          <small>
-            Register and sign in to keep your reports together in your personal history.
-          </small>
-        </aside>
-
         <div className="registration-card card">
           <button
             type="button"
@@ -187,7 +127,7 @@ export function Registration() {
                   <div className="registration-field" key={key}>
                     <label htmlFor={"reg-" + key}>
                       {key === "name"
-                        ? "Full name"
+                        ? "Account name"
                         : key === "email"
                           ? "Email address"
                           : "Password"}{" "}
@@ -211,7 +151,7 @@ export function Registration() {
                         autoComplete={key === "password" ? "new-password" : key}
                         placeholder={
                           key === "name"
-                            ? "Your full name"
+                            ? "Your account name"
                             : key === "email"
                               ? "you@example.com"
                               : "Create a strong password"
@@ -281,6 +221,9 @@ export function Registration() {
                   required.
                 </span>
               </div>
+              <button type="button" className="text-button auth-switch-link" onClick={() => go("login")}>
+                Already have an account? Sign in
+              </button>
             </>
           )}
         </div>

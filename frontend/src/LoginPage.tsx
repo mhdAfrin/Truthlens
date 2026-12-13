@@ -65,34 +65,6 @@ export function LoginPage() {
 
   return (
     <div className="auth-layout">
-      <aside className="auth-intro">
-        <button
-          type="button"
-          className="original-brand-button auth-brand"
-          aria-label="TruthLens home"
-          onClick={() => go("verify")}
-        >
-          <Brand />
-        </button>
-        <span className="eyebrow">YOUR PERSONAL WORKSPACE</span>
-        <h1>
-          Welcome back.
-          <br />
-          Keep your perspective.
-        </h1>
-        <p>Sign in to access your account and continue exploring the evidence.</p>
-        <div>
-          <ShieldCheck size={24} />
-          <p>
-            Your account stays protected. Sign out when you finish, especially on a shared device.
-          </p>
-        </div>
-        <small>New to TruthLens?</small>
-        <button className="button quiet" onClick={() => go("register")}>
-          Create an account <ArrowRight size={16} />
-        </button>
-      </aside>
-
       <section className="auth-form">
         <button
           type="button"
