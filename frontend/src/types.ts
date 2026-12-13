@@ -43,6 +43,17 @@ export type EvidenceSource = {
 };
 
 export type Claim = {
+    evidenceScore?: number;
+
+  scoreBreakdown?: {
+    factor: string;
+    points: number;
+    maximum: number;
+    reason?: string;
+  }[];
+
+  limitations?: string[];
+  scoreIssue?: string;
   id: number;
   claimType?: string;
   originalPassage?: string;
@@ -88,9 +99,13 @@ export type ReportSummary = {
   open: SummaryItem[];
   notChecked: number;
   outOfDomain?: SummaryItem[];
+  verdict?: string;
+  evidenceCoveragePercent?: number;
 };
 
 export type VerificationReport = {
+  narrative?: ReportNarrative;
+  verifiedAt?: string;
   summary?: ReportSummary;
   id: string;
   title: string;
@@ -118,3 +133,16 @@ export type VerificationReport = {
   };
 };
 
+export type ReportNarrative = {
+  method: "GEMINI" | "TEMPLATE";
+
+  verificationSummary: string;
+
+  summaryEvidenceIds: string[];
+
+  keyDiscrepancy: string | null;
+
+  discrepancyEvidenceIds: string[];
+
+  limitations: string[];
+};
