@@ -148,9 +148,12 @@ export function ReportPage({
   saved: boolean;
   toggleSaved: () => void;
 }) {
+  const [pdfBusy, setPdfBusy] = useState(false);
+  const [pdfError, setPdfError] = useState("");
   const [index, setIndex] = useState(0),
     [tab, setTab] = useState("Overview");
   useEffect(() => {
+    setPdfError("");
     setIndex(0);
     setTab("Overview");
   }, [report.id]);
@@ -166,6 +169,31 @@ export function ReportPage({
     { title: "Contradicting evidence", relation: "Contradicts claim", style: "against", passages: claim?.against ?? [] },
     { title: "Contextual sources", relation: "Context only", style: "context", passages: [] },
   ];
+  async function downloadSummary() {
+    setPdfBusy(true);
+    setPdfError("");
+    try {
+      const response = await fetch("/api/verifications/" + encodeURIComponent(report.id) + "?format=pdf", {
+        credentials: "same-origin", cache: "no-store",
+      });
+      if (!response.ok || !response.headers.get("content-type")?.startsWith("application/pdf")) {
+        setPdfError(response.status === 422
+          ? "The summary PDF supports English text. Use Print / PDF for other scripts."
+          : "Summary PDF unavailable. Reopen this report in its original session or use Print / PDF.");
+        return;
+      }
+      const url = URL.createObjectURL(await response.blob());
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "TruthLens-" + report.id + ".pdf";
+      link.click();
+      window.setTimeout(() => URL.revokeObjectURL(url), 30000);
+    } catch {
+      setPdfError("Could not download the PDF. Check your connection or use Print / PDF.");
+    } finally {
+      setPdfBusy(false);
+    }
+  }
   function download() {
     const url = URL.createObjectURL(
       new Blob([JSON.stringify(report, null, 2)], { type: "application/json" }),
@@ -193,6 +221,12 @@ export function ReportPage({
               {saved ? "Bookmarked this session" : "Bookmark this session"}
             </button>
           )}
+          {report.stored && report.status === "COMPLETED" && report.stage === "REPORT_READY" && (
+            <button className="button quiet" disabled={pdfBusy} onClick={downloadSummary}>
+              <Download size={15} />
+              {pdfBusy ? "Preparing PDF…" : "Download summary PDF"}
+            </button>
+          )}
           <button className="button quiet" onClick={() => window.print()}>
             <Printer size={15} />
             Print / PDF
@@ -203,6 +237,7 @@ export function ReportPage({
           </button>
         </div>
       </div>
+      {pdfError && <p role="alert">{pdfError}</p>}
       <div className="report-heading">
         <span className="eyebrow">
           {sample
