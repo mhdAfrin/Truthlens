@@ -1,0 +1,127 @@
+{
+  "id": "DEMO_001",
+  "requestId": "REQ_001",
+  "title": "District A flood update",
+  "content": "District A had 200 affected households at 10 a.m.",
+  "date": "2026-12-12T16:30:00+05:30",
+  "verifiedAt": "2026-12-12T16:45:00+05:30",
+  "sample": true,
+  "status": "COMPLETED",
+  "stage": "REPORT_READY",
+  "claims": [
+    {
+      "id": 1,
+      "text": "District A had 200 affected households at 10 a.m.",
+      "originalPassage": "District A had 200 affected households at 10 a.m.",
+      "finding": "Contradicted",
+      "confidence": "Moderate",
+      "confidenceReason": "Only one publisher provided a directly relevant morning record.",
+      "explanation": "The morning bulletin recorded 120 affected households at 10 a.m. The count reached 200 in the 4 p.m. update.",
+      "searchStatus": "RESULTS_FOUND",
+      "support": [],
+      "against": [
+        "120 households at 10 a.m."
+      ],
+      "context": "The afternoon update covers a different reporting time.",
+      "supportingEvidenceIds": [],
+      "contradictingEvidenceIds": [
+        "C1-E1"
+      ],
+      "evidence": [
+        {
+          "id": "C1-E1",
+          "title": "Morning bulletin",
+          "quote": "120 households at 10 a.m.",
+          "relationship": "Contradicts claim",
+          "assessmentReason": "The morning row records a different count for the same time.",
+          "publisher": "District A Office (fictional)",
+          "url": "",
+          "publicationDate": "2026-12-12",
+          "section": "District A, affected households",
+          "sourceType": "Official document"
+        },
+        {
+          "id": "C1-E2",
+          "title": "Afternoon update",
+          "quote": "200 households at 4 p.m.",
+          "relationship": "Context only",
+          "assessmentReason": "This update covers a later time and earns no points for the morning claim.",
+          "publisher": "District A Office (fictional)",
+          "url": "",
+          "publicationDate": "2026-12-12",
+          "section": "District A, affected households",
+          "sourceType": "Official document"
+        }
+      ],
+      "evidenceScore": 75,
+      "scoreBreakdown": [
+        {
+          "factor": "Source reliability",
+          "points": 30,
+          "maximum": 30,
+          "reason": "Original authority [C1-E1]"
+        },
+        {
+          "factor": "Directness",
+          "points": 25,
+          "maximum": 25,
+          "reason": "Exact count in the table [C1-E1]"
+        },
+        {
+          "factor": "Corroboration",
+          "points": 0,
+          "maximum": 20,
+          "reason": "One independent origin"
+        },
+        {
+          "factor": "Time and context",
+          "points": 15,
+          "maximum": 15,
+          "reason": "Same district and time [C1-E1]"
+        },
+        {
+          "factor": "Consistency",
+          "points": 5,
+          "maximum": 10,
+          "reason": "One applicable record, no conflict"
+        }
+      ],
+      "limitations": [
+        "Only one independent morning record was available.",
+        "The optional Site D check failed."
+      ],
+      "retrieval": {
+        "documentsOpened": 2,
+        "passagesConsidered": 2,
+        "passagesSent": 2,
+        "pages": [
+          {
+            "url": "https://site-d.example/record",
+            "status": "UNAVAILABLE"
+          }
+        ]
+      }
+    }
+  ],
+  "summary": {
+    "headline": "Evidence coverage 100%. 1 of 1 checkable claims has an evidence-backed finding.",
+    "verdict": "Contradicted",
+    "confidence": "Moderate",
+    "conclusion": "Contradicted.",
+    "verifiedNews": false,
+    "evidenceCoveragePercent": 100,
+    "established": [],
+    "statedBySourceOnly": [],
+    "contradicted": [
+      {
+        "claimId": 1,
+        "claim": "District A had 200 affected households at 10 a.m.",
+        "reason": "The morning bulletin recorded 120 affected households at 10 a.m. The count reached 200 in the 4 p.m. update."
+      }
+    ],
+    "mixed": [],
+    "open": [],
+    "notChecked": 0,
+    "outOfDomain": []
+  }
+}
