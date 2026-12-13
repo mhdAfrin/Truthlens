@@ -1,3 +1,4 @@
+import { NarrativePanel, ScoreDetails } from "./ReportNarrative";
 import { statusLabels } from "./historyApi";
 import { useEffect, useState } from "react";
 import {
@@ -267,6 +268,7 @@ export function ReportPage({
       )}
       {(report.status === "COMPLETED" || report.status === "FAILED") &&
         <FindingSummary claims={report.claims} />}
+      {report.narrative && <NarrativePanel report={report} />}
       {report.summary && !sample && <KeyFindings summary={report.summary} />}
       {report.claims.length > 0 && <div className="report-layout">
         <aside className="claim-navigation">
@@ -368,6 +370,7 @@ export function ReportPage({
                         <p>{claim.context}</p>
                       </div>
                     </div>
+                    {!sample && <ScoreDetails claim={claim} />}
                     {(sample || claim.confidenceReason || claim.confidence !== "Not assessed") && <div className="confidence-row">
                       <span>
                         <ShieldCheck size={17} />
