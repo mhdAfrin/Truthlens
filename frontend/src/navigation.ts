@@ -1,4 +1,5 @@
 export type Page =
+  | "welcome"
   | "verify"
   | "library"
   | "report"
@@ -13,6 +14,7 @@ export type Page =
 export function currentPage(): Page {
   const value = location.hash.slice(1).split("/")[0];
   return [
+    "welcome",
     "verify",
     "library",
     "report",
@@ -26,7 +28,7 @@ export function currentPage(): Page {
     "account",
   ].includes(value)
     ? (value as Page)
-    : "login";
+    : "welcome";
 }
 export function go(page: Page) {
   location.hash = page;

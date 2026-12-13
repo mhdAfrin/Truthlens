@@ -61,7 +61,7 @@ export function Shell({ page, children }: { page: Page; children: React.ReactNod
     go(p);
     setMobile(false);
   }
-  const hideSidebar = page === "login" || page === "register";
+  const hideSidebar = page === "welcome" || page === "login" || page === "register";
   const appClass = hideSidebar
     ? "app original-ui no-sidebar"
     : isSidebarOpen
