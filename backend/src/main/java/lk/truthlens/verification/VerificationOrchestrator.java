@@ -10,6 +10,8 @@ import org.springframework.stereotype.Service;
 
 @Service
 public class VerificationOrchestrator {
+    private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger(VerificationOrchestrator.class);
+    private final ReportGenerationAgent reportAgent;
     private final SubmissionRepository submissions;
     private final ObjectMapper json;
     private final ClaimEvidencePipeline pipeline;
@@ -21,12 +23,14 @@ public class VerificationOrchestrator {
         ObjectMapper json,
         ClaimEvidencePipeline pipeline,
         ClaimVerdictService verdictService,
-        DomainClassifierClient classifier                             // ← NEW (Change 3)
+        DomainClassifierClient classifier,
+        ReportGenerationAgent reportAgent
     ) {
         this.submissions = submissions;
         this.json = json;
         this.pipeline = pipeline;
         this.verdictService = verdictService;
+        this.reportAgent = reportAgent;
         this.classifier = classifier;                                
     }
 
@@ -80,6 +84,8 @@ public class VerificationOrchestrator {
                             .map(c -> String.valueOf(c.getOrDefault("searchError", c.getOrDefault("explanation", "Verification was interrupted."))))
                             .distinct().limit(2).collect(java.util.stream.Collectors.joining(" ")) + " Partial findings are available."),
                     domain));
+            } else {
+                submission.setReportJson(attachNarrative(submission.getReportJson()));
             }
             submissions.saveAndFlush(submission);
         } catch (RuntimeException error) {                          
@@ -92,6 +98,17 @@ public class VerificationOrchestrator {
     }
 
     
+    private String attachNarrative(String snapshot) {
+        try {
+            var report = (ObjectNode) json.readTree(snapshot);
+            report.put("verifiedAt", java.time.Instant.now().toString());
+            return json.writeValueAsString(reportAgent.generate(report));
+        } catch (com.fasterxml.jackson.core.JsonProcessingException | RuntimeException ex) {
+            LOG.warn("Report narrative unavailable. Keeping original findings ({})", ex.getClass().getSimpleName());
+            return snapshot;
+        }
+    }
+
     private String withDomain(String reportJson, DomainClassifierClient.Result domain) {
         try {
             var node = (ObjectNode) json.readTree(reportJson);

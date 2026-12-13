@@ -1,5 +1,7 @@
 package lk.truthlens.controller;
 
+import com.fasterxml.jackson.databind.JsonNode;
+import lk.truthlens.verification.ReportPdfService;
 import jakarta.servlet.http.*;
 import java.security.Principal;
 import java.time.LocalDate;
@@ -24,17 +26,20 @@ public class SubmissionController {
     private final ArticleImporter articles;
     private final HistoryService history;
     private final ReportAccessService reports;
+    private final ReportPdfService pdf;
 
     public SubmissionController(
         SubmissionService service,
         ArticleImporter articles,
         HistoryService history,
-        ReportAccessService reports
+        ReportAccessService reports,
+        ReportPdfService pdf
     ) {
         this.service = service;
         this.articles = articles;
         this.history = history;
         this.reports = reports;
+        this.pdf = pdf;
     }
 
     public record TextSubmissionRequest(com.fasterxml.jackson.databind.JsonNode content) {}
@@ -114,8 +119,26 @@ public class SubmissionController {
         return history.history(principal.getName(), from, to, status, q, page, size);
     }
 
+    @GetMapping(value = "/{id}", params = "format=pdf")
+    public ResponseEntity<byte[]> summaryPdf(Principal principal, HttpServletRequest request, @PathVariable UUID id) {
+        JsonNode snapshot = report(principal, request, id);
+        if (!"COMPLETED".equals(snapshot.path("status").asText())
+                || !"REPORT_READY".equals(snapshot.path("stage").asText())) {
+            return ResponseEntity.status(HttpStatus.CONFLICT).build();
+        }
+        try {
+            return ResponseEntity.ok()
+                .contentType(MediaType.APPLICATION_PDF)
+                .cacheControl(CacheControl.noStore())
+                .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=TruthLens-" + id + ".pdf")
+                .body(pdf.render(snapshot));
+        } catch (java.io.IOException e) {
+            return ResponseEntity.status(422).build();
+        }
+    }
+
     @GetMapping("/{id}")
-    public Object report(Principal principal, HttpServletRequest request, @PathVariable UUID id) {
+    public JsonNode report(Principal principal, HttpServletRequest request, @PathVariable UUID id) {
         var session = request.getSession(false);
         UUID scope = session == null ? null : (UUID) session.getAttribute(GUEST_SCOPE);
         return reports.report(principal == null ? null : principal.getName(), scope, id);

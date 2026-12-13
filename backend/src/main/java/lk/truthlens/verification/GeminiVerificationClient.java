@@ -39,7 +39,11 @@ class GeminiVerificationClient {
             var body = Map.of("systemInstruction", Map.of("parts", List.of(Map.of("text", instructions))),
                 "contents", List.of(Map.of("role", "user", "parts", List.of(Map.of("text", json.writeValueAsString(data))))),
                 "generationConfig", Map.of("responseMimeType", "application/json", "responseJsonSchema", schema));
-            String task = "extract_claims".equals(stage) ? "claim extraction" : "claim assessment";
+            String task = switch (stage) {
+                case "extract_claims" -> "claim extraction";
+                case "generate_report" -> "report generation";
+                default -> "claim assessment";
+            };
             var reply = send(json.writeValueAsString(body), task);
             var candidate = json.readTree(reply.body()).path("candidates").path(0);
             if (!"STOP".equals(candidate.path("finishReason").asText()))
