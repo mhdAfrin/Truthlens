@@ -1,0 +1,217 @@
+/* Shared presentation tokens. Keep workspace, report and account pages consistent. */
+:root {
+  --canvas: #f3f6fa; --surface: #ffffff; --surface-soft: #eef3f8;
+  --ink: #182c42; --muted: #53677e; --line: #d9e3ed;
+  --blue: #2357d8; --teal: #087e70; --navy: #10263b;
+  --shadow: 0 8px 30px #132b4510;
+  font-family: Inter, "Segoe UI", Arial, sans-serif; font-size: 16px;
+  color: var(--ink); background: var(--canvas);
+}
+:root[data-theme="dark"] {
+  --canvas: #0c1523; --surface: #142235; --surface-soft: #1c3047;
+  --ink: #e5edf7; --muted: #afc0d3; --line: #30445c;
+  --blue: #8ab1ff; --teal: #64d4bd; --navy: #0a1727;
+  --shadow: 0 8px 30px #00000026;
+}
+html { scroll-padding-top: 100px; }
+body { background: var(--canvas); color: var(--ink); }
+button, a, input, textarea, select, summary { -webkit-tap-highlight-color: transparent; }
+button, input, textarea, select { font-family: inherit; }
+button:disabled { cursor: not-allowed; }
+button, .button { min-height: 42px; }
+a, button { transition: background-color .15s ease, color .15s ease, box-shadow .15s ease; }
+:focus-visible { outline: 3px solid #729eff; outline-offset: 3px; }
+h1, h2, h3, h4 { color: var(--ink); }
+p { line-height: 1.7; }
+a { color: var(--blue); text-underline-offset: 3px; }
+.theme-toggle {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px;
+  background: var(--surface); color: var(--ink); font-size: 14px; white-space: nowrap;
+}
+.theme-toggle:hover { background: var(--surface-soft); }
+.welcome-theme { position: absolute; top: 24px; right: 24px; }
+.original-ui .topbar, .original-ui:not(.no-sidebar) .topbar {
+  position: sticky; top: 0; left: auto; right: auto; width: 100%; height: 76px;
+  display: flex; align-items: center; justify-content: space-between; padding: 0 28px;
+  background: var(--surface); border-bottom: 1px solid var(--line); color: var(--ink); z-index: 25;
+}
+.original-ui .topbar .breadcrumb, .original-ui .topbar .account-nav-link,
+.original-ui .topbar .breadcrumb strong, .original-ui .sidebar-toggle { color: var(--ink); }
+.original-ui .topbar .sidebar-toggle:hover { background: var(--surface-soft); color: var(--ink); }
+.original-ui .top-right { gap: 14px; display: flex; align-items: center; }
+.original-ui .main-shell { padding-top: 0; min-width: 0; background: var(--canvas); }
+.original-ui:not(.no-sidebar) main {
+  padding: 32px clamp(20px, 3vw, 48px) 0; width: 100%; max-width: 1600px; margin: 0 auto;
+}
+.original-ui .page-container { padding-top: 0; width: 100%; min-width: 0; }
+.original-ui .enhanced-page .page-title h1,
+.original-ui .enhanced-page .report-heading h1 {
+  font-size: clamp(27px, 2.65vw, 40px); line-height: 1.2; letter-spacing: -.035em;
+  font-weight: 700; max-width: 1100px; margin: 12px 0 20px; overflow-wrap: anywhere;
+}
+.original-ui .enhanced-page h2 { font-size: 22px; letter-spacing: -.025em; line-height: 1.35; }
+.original-ui .enhanced-page h3 { font-size: 18px; line-height: 1.4; }
+.original-ui :is(.panel, .card, .tl-narrative, .tl-score, .auth-panel, .registration-card, .login-card) {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 16px; color: var(--ink);
+}
+.original-ui .key-findings, .original-ui .tl-narrative, .original-ui .registry-status {
+  padding: clamp(20px, 2.5vw, 32px); margin: 24px 0; box-shadow: var(--shadow);
+}
+.original-ui .key-findings p:last-child { margin-bottom: 0; }
+.original-ui .key-findings h3 { margin: 26px 0 12px; }
+.original-ui .key-findings li { margin-bottom: 14px; line-height: 1.6; }
+.original-ui .report-heading { margin: 24px 0; }
+.original-ui .report-heading > p { overflow-wrap: anywhere; color: var(--muted); line-height: 1.7; }
+.original-ui .report-toolbar { flex-wrap: wrap; gap: 16px; margin: 0 0 28px; }
+.original-ui .report-toolbar > div { flex-wrap: wrap; gap: 8px; }
+.original-ui .report-toolbar .button { min-height: 42px; font-size: 14px; padding: 10px 14px; }
+.original-ui .report-layout { grid-template-columns: 250px minmax(0, 1fr); gap: 24px; margin-top: 30px; }
+.original-ui .report-layout > * { min-width: 0; }
+.original-ui .claim-panel { padding: clamp(20px, 2.5vw, 36px); background: var(--surface); }
+.original-ui .claim-panel > h2 { font-size: 25px; line-height: 1.4; overflow-wrap: anywhere; }
+.original-ui .report-tab-panel { font-size: 16px; color: var(--ink); line-height: 1.7; min-height: 260px; }
+.original-ui .report-tabs { gap: 20px; overflow-x: auto; border-color: var(--line); }
+.original-ui .report-tabs button { min-height: 48px; font-size: 14px; white-space: nowrap; color: var(--muted); }
+.original-ui .report-tabs button.selected { color: var(--blue); border-color: var(--blue); font-weight: 650; }
+.original-ui .report-tabs button > span { font-size: 12px; background: var(--surface-soft); }
+.original-ui .claim-navigation { border-color: var(--line); }
+.original-ui .claim-navigation > button { text-align: left; width: 100%; padding: 18px; border-radius: 12px; }
+.original-ui .claim-navigation > button p { font-size: 15px; color: var(--ink); line-height: 1.6; overflow-wrap: anywhere; }
+.original-ui .claim-navigation > button.active,
+.original-ui .claim-navigation > button.selected { background: var(--surface-soft); border-color: var(--blue); }
+.original-ui :is(.explanation-text, .original-passage, .source-record p, .note, .confidence-row) { font-size: 15px; }
+.original-ui :is(.fine-print, small, .metadata-grid span, .tl-summary-heading > span) { font-size: 13px; color: var(--muted); }
+.original-ui .eyebrow { font-size: 11px; letter-spacing: .12em; color: var(--teal); }
+.original-ui .badge, .original-ui .finding-summary { font-size: 13px; }
+.original-ui .finding-summary { gap: 10px; margin: 24px 0; }
+.original-ui .finding-summary li { display: inline-flex; align-items: center; gap: 7px; }
+.original-ui :is(.text-button, .button, input, select, textarea) { font-size: 15px; }
+.original-ui :is(.quiet, input, select, textarea) { background: var(--surface); color: var(--ink); border-color: var(--line); }
+.original-ui :is(input, select, textarea) { min-height: 46px; border-radius: 9px; }
+.original-ui textarea { line-height: 1.7; }
+.original-ui :is(input, textarea)::placeholder { color: var(--muted); opacity: .85; }
+.original-ui :is(.page-title p, .source-metadata, .metadata-grid strong) { color: var(--muted); }
+.original-ui .evidence-card { background: var(--surface-soft); border: 1px solid var(--line); padding: 22px; border-radius: 12px; }
+.original-ui blockquote { margin: 18px 0; padding: 4px 0 4px 18px; border-left: 3px solid var(--teal); color: var(--ink); line-height: 1.7; }
+.original-ui :is(.evidence-card h3, .evidence-card a, .submission-source, .tl-source a) { overflow-wrap: anywhere; }
+.original-ui .sources-list { display: grid; gap: 18px; }
+.original-ui .source-record { padding: 24px; margin: 0; }
+.original-ui details > summary { cursor: pointer; color: var(--blue); padding: 12px 0; font-size: 14px; }
+.original-ui .library-toolbar { gap: 16px; flex-wrap: wrap; margin: 24px 0; }
+.original-ui .search-field { background: var(--surface); border-color: var(--line); }
+.original-ui .search-field input { width: 100%; min-width: 0; }
+.original-ui .primary, .original-ui .topbar .account-action { background: #2357d8; color: #fff; }
+.original-ui .primary:hover { background: #1948bb; }
+.original-ui footer { border-color: var(--line); color: var(--muted); padding: 24px 0; font-size: 13px; gap: 20px; flex-wrap: wrap; }
+.original-ui footer button { color: var(--blue); background: transparent; font-size: 13px; }
+.original-ui .sidebar { background: #10263b; }
+.original-ui .sidebar .nav { font-size: 15px; min-height: 48px; border-radius: 9px; }
+.original-ui .sidebar .nav.active { background: #21475b; color: #fff; }
+.original-ui .sidebar .workspace-label { font-size: 11px; letter-spacing: .14em; }
+[data-theme="dark"] :is(.original-ui, .admin-app) :is(.insight-box, .notice, .submission-request-id, .tl-source, .source-preview, .metadata-grid, .history-filters, .history-empty, .tl-discrepancy, .login-form-panel, .registration-intro) {
+  background: var(--surface-soft); color: var(--ink); border-color: var(--line);
+}
+[data-theme="dark"] :is(.original-ui, .admin-app) :is(.muted, .fine-print, .report-heading p, .claim-nav-note, .empty-evidence, .login-subtitle, .registration-intro) { color: var(--muted); }
+[data-theme="dark"] .original-ui .badge.supported { background: #173f37; color: #83e8c6; }
+[data-theme="dark"] .original-ui :is(.badge.contradicted, .registration-error, .error) { color: #ffacb5; }
+[data-theme="dark"] .original-ui .badge.contradicted { background: #452b39; }
+[data-theme="dark"] .original-ui :is(.badge.insufficient, .badge.not-assessed) { background: #253750; color: #c2d3ec; }
+[data-theme="dark"] .original-ui .badge.mixed { background: #443b23; color: #f3d68b; }
+[data-theme="dark"] :is(.original-ui, .admin-app) :is(table, th, td, .table-wrap, .history-table, .claim-card, .auth-panel) { background: var(--surface); color: var(--ink); border-color: var(--line); }
+[data-theme="dark"] .original-ui .claim-navigation > button { color: var(--ink); background: transparent; }
+[data-theme="dark"] .original-ui .claim-navigation > button.selected { background: var(--surface-soft); }
+[data-theme="dark"] .original-ui .badge { border-color: var(--line); }
+[data-theme="dark"] .admin-app, [data-theme="dark"] .admin-main { background: var(--canvas); color: var(--ink); }
+[data-theme="dark"] .admin-app :is(header, .admin-panel, .admin-card, input, select, textarea) { background: var(--surface); color: var(--ink); border-color: var(--line); }
+[data-theme="dark"] :is(.admin-login, .registration, .login-page) { background: var(--canvas); color: var(--ink); }
+.tl-summary-heading { gap: 18px; flex-wrap: wrap; }
+@media (max-width: 1100px) {
+  .original-ui .report-layout { grid-template-columns: 210px minmax(0, 1fr); gap: 18px; }
+  .theme-toggle span { display: none; }
+}
+@media (max-width: 900px) {
+  .original-ui .main-shell { margin-left: 0 !important; }
+  .original-ui .sidebar { position: fixed; transform: translateX(-100%); width: 270px; display: flex; z-index: 60; }
+  .original-ui .sidebar.expanded { transform: translateX(0); display: flex; }
+  .original-ui .drawer-scrim.visible { display: block; position: fixed; inset: 0; z-index: 55; background: #07132099; }
+  .original-ui:not(.no-sidebar) main { padding: 24px 20px 76px; }
+  .original-ui .report-layout { grid-template-columns: 1fr; }
+  .original-ui .claim-navigation { border: 0; padding: 0; display: flex; gap: 10px; overflow-x: auto; }
+  .original-ui .claim-navigation > button { min-width: 230px; max-width: 280px; }
+  .original-ui .claim-navigation > .section-heading, .original-ui .claim-nav-note { display: none; }
+}
+@media (max-width: 600px) {
+  .original-ui .topbar, .original-ui:not(.no-sidebar) .topbar { height: 68px; padding: 0 14px; gap: 10px; }
+  .original-ui .breadcrumb { display: none; }
+  .original-ui .top-right { gap: 8px; }
+  .original-ui .top-right .account-nav-link { display: none; }
+  .original-ui .top-right .account-action { padding: 10px; font-size: 13px; }
+  .original-ui:not(.no-sidebar) main { padding: 20px 16px 84px; }
+  .original-ui .report-heading h1 { font-size: 28px; }
+  .original-ui .report-toolbar > div { width: 100%; }
+  .original-ui .report-toolbar .button { flex: 1; white-space: normal; }
+  .original-ui .claim-panel { padding: 20px 16px; }
+  .original-ui .report-tabs { gap: 16px; }
+  .original-ui .source-record { padding: 20px; }
+  .welcome-theme { top: 16px; right: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
+}
+/* Explicit ink overrides also cover the legacy workspace's scoped selectors. */
+.original-ui:not(.no-sidebar) .enhanced-page :is(h1, h2, h3, h4) { color: var(--ink); }
+.original-ui:not(.no-sidebar) .enhanced-page :is(p, .explanation-text) { font-size: 16px; color: var(--ink); }
+.original-ui:not(.no-sidebar) .enhanced-page :is(.fine-print, small, .report-heading > p) { font-size: 14px; color: var(--muted); }
+.original-ui .report-disclaimer { font-size: 14px; }
+.original-ui .sidebar-toggle { display: inline-flex; }
+.original-ui .bottom-nav { background: var(--surface); border-color: var(--line); }
+.original-ui .bottom-nav button { color: var(--muted); }
+.original-ui .bottom-nav button.selected { background: var(--surface-soft); color: var(--blue); }
+[data-theme="dark"] .original-ui :is(.report-disclaimer, .processing-status, .insight-box) { background: var(--surface-soft); color: var(--muted); border-color: var(--line); }
+[data-theme="dark"] .original-ui .badge.insufficient-evidence { background: #253750; color: #c2d3ec; }
+[data-theme="dark"] .original-ui .badge.mixed-evidence { background: #443b23; color: #f3d68b; }
+[data-theme="dark"] .original-ui :is(.original-passage, .claim-panel, .report-tab-panel) { border-color: var(--line); }
+[data-theme="dark"] .original-ui :is(.insight-box p, .insight-box h3, .tl-summary-heading > span, .tl-factor small) { color: var(--muted); }
+[data-theme="dark"] .original-ui :is(.tl-citations a, .tl-score a) { color: var(--blue); }
+[data-theme="light"] .welcome-screen { background: radial-gradient(ellipse at top right, #dfeeea, #f4f7fc 65%); color: var(--ink); }
+[data-theme="light"] .welcome-screen :is(h1, .welcome-brand .brand) { color: var(--ink); }
+[data-theme="light"] .welcome-screen :is(.welcome-tagline, .welcome-note) { color: var(--muted); }
+[data-theme="light"] .welcome-screen .welcome-register { color: var(--ink); background: var(--surface); border-color: var(--line); }
+.admin-login-theme { position: absolute; top: 20px; right: 24px; z-index: 2; }
+@media (max-width: 900px) {
+  .original-ui .claim-navigation { display: none; }
+  .original-ui .mobile-claim-select { display: block; }
+}
+[data-theme="dark"] .original-ui:not(.no-sidebar) .original-home :is(h1, h2, h3, p, label, strong) { color: var(--ink); }
+[data-theme="dark"] .original-ui :is(.form-bottom, .news-watch, .news-watch-card, .news-card, .input-tabs, .field-footer, .url-box, .library-toolbar) { background: var(--surface); color: var(--muted); border-color: var(--line); }
+[data-theme="dark"] .admin-login .admin-login-form { background: var(--surface); color: var(--ink); }
+[data-theme="dark"] .admin-login .admin-login-form :is(h2, label) { color: var(--ink); }
+[data-theme="dark"] .admin-login .admin-login-form :is(p, small) { color: var(--muted); }
+[data-theme="dark"] .admin-login .admin-login-form input { background: var(--surface-soft); color: var(--ink); border-color: var(--line); }
+[data-theme="dark"] .admin-login .admin-error { background: #432737; color: #ffc2cd; }
+.original-ui .original-home :is(.url-box small, .field-footer, .form-bottom small) { font-size: 13px; }
+ .original-ui .submit-layout { align-items: start; }
+.original-ui .heading-mark { display: none; }
+.original-ui .original-home textarea { min-height: 240px; }
+.original-ui:not(.no-sidebar) .original-home :is(.card-heading p, .how > p, .how-step p, .how-step h3, .news-watch p) { font-size: 15px; }
+.original-ui .news-watch { border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
+.original-ui:not(.no-sidebar) .original-home :is(.text-button, .input-tabs button.selected) { color: var(--blue); }
+[data-theme="dark"] .original-ui :is(.workspace-extras > button, .news-watch-empty, .news-watch-error, .news-range button, .help-card) { background: var(--surface); color: var(--ink); border-color: var(--line); }
+[data-theme="dark"] .original-ui .workspace-extras > button :is(strong, span, p) { color: var(--ink); }
+[data-theme="dark"] .admin-login .admin-login-form p.admin-error { color: #ffc2cd; }
+[data-theme="dark"] .original-ui .how-step > span { background: var(--surface-soft); color: var(--muted); border-color: var(--line); }
+@media (max-width: 600px) {
+  .original-ui .original-home textarea { min-height: 200px; }
+  .original-ui .news-watch { padding: 20px; }
+}
+@media print {
+  .skip-link { display: none !important; }
+  .original-ui .report-page > * { display: none !important; }
+  .original-ui .report-page > .print-report { display: block !important; color: #172c44; }
+  .original-ui .print-report :is(h1, h2, h3, p) { color: #172c44 !important; }
+  :root, :root[data-theme="dark"] { --canvas: white; --surface: white; --surface-soft: #f3f5f7; --ink: #172c44; --muted: #53677e; --line: #d9e3ed; --blue: #2357d8; --teal: #087e70; }
+  .theme-toggle, .report-toolbar { display: none !important; }
+  .original-ui .main-shell, .original-ui:not(.no-sidebar) main { margin: 0 !important; padding: 0 !important; }
+  .original-ui .key-findings, .original-ui .tl-narrative { box-shadow: none; break-inside: avoid; }
+}

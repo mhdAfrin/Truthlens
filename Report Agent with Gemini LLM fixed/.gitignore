@@ -1,0 +1,16 @@
+node_modules/
+**/node_modules/
+**/target/
+**/dist/
+**/.tools/
+**/.local-data/
+**/.env
+*.log
+*.tsbuildinfo
+
+.idea/
+*.iml
+
+ai-agents/**/.env
+.venv/
+__pycache__/
